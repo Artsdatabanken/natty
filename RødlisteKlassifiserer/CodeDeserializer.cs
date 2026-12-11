@@ -13,7 +13,7 @@ namespace RødlisteKlassifiserer
 
         public static void UpdateNaturtypeFromWeb()
         {
-            foreach (var code in GetAllCodes("http://webtjenester.artsdatabanken.no/NiN/v2b/koder/alleKoder"))
+            foreach (var code in GetAllCodes("https://nin-kode-api.artsdatabanken.no/v2.1b/koder/allekoder"))
             {
                 var naturområdeType = ConvertToNaturområdeType(code);
                 var existingRow = DataConnection.Context.NaturområdeTypeKodeSet.Where(d =>
@@ -29,7 +29,7 @@ namespace RødlisteKlassifiserer
 
         public static void UpdateBeskrivelsesvariablerFromWeb()
         {
-            foreach (var code in GetAllCodes("http://webtjenester.artsdatabanken.no/NiN/v2b/variasjon/allekoder"))
+            foreach (var code in GetAllCodes("https://nin-kode-api.artsdatabanken.no/v2.1b/variasjon/allekoder"))
             {
                 var beskrivelsesvariabel = ConvertToBeskrivelsesvariablelType(code);
                 var existingRow = DataConnection.Context.BeskrivelsesvariabelSet.Where(d =>
@@ -105,7 +105,12 @@ namespace RødlisteKlassifiserer
 
         private static Beskrivelsesvariabel ConvertToBeskrivelsesvariablelType(JsonCode code)
         {
-            return new Beskrivelsesvariabel {verdi = code.Kode["Id"], navn = code.Navn, KodeVersjon = GetKodeVersjon()};
+            return new Beskrivelsesvariabel
+            {
+                verdi = code.VariasjonKode["Id"],
+                navn = code.Navn,
+                KodeVersjon = GetKodeVersjon()
+            };
         }
     }
 }
